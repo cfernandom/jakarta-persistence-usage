@@ -1,0 +1,103 @@
+package com.uptc.frw.main;
+
+import com.uptc.frw.conf.PersistenceUtil;
+import com.uptc.frw.model.*;
+import jakarta.persistence.EntityManager;
+
+public class Executor {
+    public static void main(String[] args) {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Edition edition = em.find(Edition.class, 1);
+        System.out.println(edition);
+        System.out.println(edition.getBook());
+
+        Book book = em.find(Book.class, 1);
+        System.out.println(book);
+        System.out.println(book.getEdition());
+
+        Person person = em.find(Person.class, 1);
+        System.out.println(person.getBills());
+        Bill bill = em.find(Bill.class, 1);
+        System.out.println(bill.getPerson());
+
+    }
+
+    public static void testEntity() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Person person = em.find(Person.class, 1);
+        System.out.println(person);
+
+        Book book = em.find(Book.class, 1);
+        System.out.println(book);
+
+        Edition edition = em.find(Edition.class, 1);
+        System.out.println(edition);
+
+        Bill bill = em.find(Bill.class, 1);
+        System.out.println(bill);
+
+        BillDetail billDetail = em.find(BillDetail.class, 1);
+        System.out.println(billDetail);
+    }
+
+    public static void createPerson() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Person person = new Person();
+        person.setId(2);
+        person.setName("Gabriel");
+        person.setLastName("García Marquez");
+        person.setNationality("Colombia");
+        em.getTransaction().begin();
+        em.persist(person);
+        em.getTransaction().commit();
+        System.out.println(person);
+    }
+
+    public static void refreshPerson() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Person person = em.find(Person.class, 1);
+        em.getTransaction().begin();
+        person.setName("Cristhian Fernando");
+        em.refresh(person);
+        em.getTransaction().commit();
+    }
+
+    public static void deletePerson() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Person person = em.find(Person.class, 2);
+        em.getTransaction().begin();
+        em.remove(person);
+        em.getTransaction().commit();
+    }
+
+    public static void removeAndPersistPerson() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Person person = em.find(Person.class, 2);
+        em.getTransaction().begin();
+        em.remove(person);
+        person.setName("Camilo");
+        em.persist(person);
+        em.getTransaction().commit();
+    }
+
+    public static void detachAndMergePerson() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Person person = em.find(Person.class, 1);
+        System.out.println(person);
+
+        em.getTransaction().begin();
+        person.setNationality("Paraguay");
+        em.detach(person);
+        person.setName("Fern");
+        em.merge(person);
+        em.getTransaction().commit();
+        System.out.println(person);
+    }
+}
