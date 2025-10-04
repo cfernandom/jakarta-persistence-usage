@@ -1,9 +1,6 @@
 package com.uptc.frw.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "DETALLES_COMPRA")
@@ -11,12 +8,18 @@ public class BillDetail {
     @Id
     @Column(name = "ID_DETALLE")
     private long id;
-    @Column(name = "ID_COMPRA")
+    @Column(name = "ID_COMPRA", updatable = false, insertable = false)
     private long BillId;
-    @Column(name = "ID_LIBRO")
+    @Column(name = "ID_LIBRO", updatable = false, insertable = false)
     private long BookId;
     @Column(name = "CANTIDAD")
     private int quantity;
+    @ManyToOne
+    @JoinColumn(name = "ID_COMPRA")
+    private Bill bill;
+    @ManyToOne
+    @JoinColumn(name = "ID_LIBRO")
+    private Book book;
 
     public BillDetail() {
     }
@@ -51,6 +54,22 @@ public class BillDetail {
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+    }
+
+    public Bill getBill() {
+        return bill;
+    }
+
+    public void setBill(Bill bill) {
+        this.bill = bill;
+    }
+
+    public Book getBook() {
+        return book;
+    }
+
+    public void setBook(Book book) {
+        this.book = book;
     }
 
     @Override

@@ -2,6 +2,8 @@ package com.uptc.frw.model;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "LIBROS")
 public class Book {
@@ -14,6 +16,8 @@ public class Book {
     private double price;
     @OneToOne(mappedBy = "book")
     private Edition edition;
+    @OneToMany(mappedBy = "book")
+    private List<BillDetail> billDetails;
 
     public Book() {}
 
@@ -47,6 +51,14 @@ public class Book {
 
     public void setEdition(Edition edition) {
         this.edition = edition;
+    }
+
+    public List<BillDetail> getBillDetails() {
+        return billDetails;
+    }
+
+    public void setBillDetails(List<BillDetail> billDetails) {
+        this.billDetails = billDetails;
     }
 
     @Override

@@ -3,6 +3,8 @@ package com.uptc.frw.model;
 import jakarta.persistence.*;
 
 import java.util.Date;
+import java.util.List;
+
 @Entity
 @Table(name = "COMPRAS")
 public class Bill {
@@ -16,6 +18,8 @@ public class Bill {
     @ManyToOne
     @JoinColumn(name = "ID_PERSONA")
     private Person person;
+    @OneToMany(mappedBy = "bill")
+    private List<BillDetail> billDetails;
 
     public Bill() {
     }
@@ -50,6 +54,14 @@ public class Bill {
 
     public void setPerson(Person person) {
         this.person = person;
+    }
+
+    public List<BillDetail> getBillDetails() {
+        return billDetails;
+    }
+
+    public void setBillDetails(List<BillDetail> billDetails) {
+        this.billDetails = billDetails;
     }
 
     @Override

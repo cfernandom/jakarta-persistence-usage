@@ -21,6 +21,13 @@ public class Executor {
         Bill bill = em.find(Bill.class, 1);
         System.out.println(bill.getPerson());
 
+        BillDetail billDetail = em.find(BillDetail.class, 1);
+        System.out.println(billDetail.getBill());
+        System.out.println(bill.getBillDetails());
+        System.out.println(person.getBills());
+
+        System.out.println(billDetail.getBook());
+        System.out.println(book.getBillDetails());
     }
 
     public static void testEntity() {
