@@ -18,6 +18,13 @@ public class Book {
     private Edition edition;
     @OneToMany(mappedBy = "book")
     private List<BillDetail> billDetails;
+    @ManyToMany
+    @JoinTable(
+            name = "AUTOR_LIBRO",
+            joinColumns = @JoinColumn(name = "ID_LIBRO"),
+            inverseJoinColumns = @JoinColumn(name = "ID_AUTOR")
+    )
+    private List<Person> authors;
 
     public Book() {}
 
@@ -59,6 +66,14 @@ public class Book {
 
     public void setBillDetails(List<BillDetail> billDetails) {
         this.billDetails = billDetails;
+    }
+
+    public List<Person> getAuthors() {
+        return authors;
+    }
+
+    public void setAuthors(List<Person> authors) {
+        this.authors = authors;
     }
 
     @Override

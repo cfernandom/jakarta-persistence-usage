@@ -8,26 +8,15 @@ public class Executor {
     public static void main(String[] args) {
         EntityManager em = PersistenceUtil.getEntityManager();
 
-        Edition edition = em.find(Edition.class, 1);
-        System.out.println(edition);
-        System.out.println(edition.getBook());
-
-        Book book = em.find(Book.class, 1);
-        System.out.println(book);
-        System.out.println(book.getEdition());
-
         Person person = em.find(Person.class, 1);
-        System.out.println(person.getBills());
-        Bill bill = em.find(Bill.class, 1);
-        System.out.println(bill.getPerson());
+        Book book = em.find(Book.class, 1);
 
-        BillDetail billDetail = em.find(BillDetail.class, 1);
-        System.out.println(billDetail.getBill());
-        System.out.println(bill.getBillDetails());
-        System.out.println(person.getBills());
-
-        System.out.println(billDetail.getBook());
-        System.out.println(book.getBillDetails());
+        em.getTransaction().begin();
+        // person.getBooks().add(book); // no funciona desde la entidad que seleccionamos como independiente
+        book.getAuthors().add(person);
+        em.persist(person);
+        em.persist(book);
+        em.getTransaction().commit();
     }
 
     public static void testEntity() {
@@ -106,5 +95,30 @@ public class Executor {
         em.merge(person);
         em.getTransaction().commit();
         System.out.println(person);
+    }
+
+    public static void testMappings() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Edition edition = em.find(Edition.class, 1);
+        System.out.println(edition);
+        System.out.println(edition.getBook());
+
+        Book book = em.find(Book.class, 1);
+        System.out.println(book);
+        System.out.println(book.getEdition());
+
+        Person person = em.find(Person.class, 1);
+        System.out.println(person.getBills());
+        Bill bill = em.find(Bill.class, 1);
+        System.out.println(bill.getPerson());
+
+        BillDetail billDetail = em.find(BillDetail.class, 1);
+        System.out.println(billDetail.getBill());
+        System.out.println(bill.getBillDetails());
+        System.out.println(person.getBills());
+
+        System.out.println(billDetail.getBook());
+        System.out.println(book.getBillDetails());
     }
 }
