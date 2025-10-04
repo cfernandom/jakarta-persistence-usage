@@ -4,18 +4,27 @@ import com.uptc.frw.conf.PersistenceUtil;
 import com.uptc.frw.model.*;
 import jakarta.persistence.EntityManager;
 
+import java.util.Date;
+
 public class Executor {
     public static void main(String[] args) {
         EntityManager em = PersistenceUtil.getEntityManager();
 
-        Person person = em.find(Person.class, 1);
-        Book book = em.find(Book.class, 1);
-
         em.getTransaction().begin();
-        // person.getBooks().add(book); // no funciona desde la entidad que seleccionamos como independiente
-        book.getAuthors().add(person);
+
+        Person person = new Person();
+        person.setId(3);
+        person.setName("Felipe");
+        person.setLastName("Moreno");
+        person.setNationality("Colombia");
         em.persist(person);
-        em.persist(book);
+
+        Bill bill = new Bill();
+        bill.setId(3);
+        bill.setDate(new Date());
+        bill.setPerson(person);
+        em.persist(bill);
+
         em.getTransaction().commit();
     }
 
@@ -120,5 +129,19 @@ public class Executor {
 
         System.out.println(billDetail.getBook());
         System.out.println(book.getBillDetails());
+    }
+
+    public static void createAuthorBook() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Person person = em.find(Person.class, 1);
+        Book book = em.find(Book.class, 1);
+
+        em.getTransaction().begin();
+        // person.getBooks().add(book); // no funciona desde la entidad que seleccionamos como independiente
+        book.getAuthors().add(person);
+        em.persist(person);
+        em.persist(book);
+        em.getTransaction().commit();
     }
 }
