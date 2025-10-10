@@ -9,13 +9,13 @@ import java.util.List;
 public class Person {
     @Id
     @Column(name = "ID_PERSONA")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "person")
+    @SequenceGenerator(name = "person", sequenceName = "PERSONAS_SEQ", allocationSize = 1)
     private long id;
     @Column(name = "NOMBRES")
     private String name;
     @Column(name = "APELLIDOS")
     private String lastName;
-    @Column(name = "NACIONALIDAD")
-    private String nationality;
     @OneToMany(mappedBy = "person")
     private List<Bill> bills;
     @ManyToMany(mappedBy = "authors")
@@ -48,14 +48,6 @@ public class Person {
         this.lastName = lastName;
     }
 
-    public String getNationality() {
-        return nationality;
-    }
-
-    public void setNationality(String nationality) {
-        this.nationality = nationality;
-    }
-
     public List<Bill> getBills() {
         return bills;
     }
@@ -78,7 +70,6 @@ public class Person {
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", lastName='" + lastName + '\'' +
-                ", nationality='" + nationality + '\'' +
                 '}';
     }
 }
