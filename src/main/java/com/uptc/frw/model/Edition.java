@@ -1,13 +1,13 @@
 package com.uptc.frw.model;
 
+import com.uptc.frw.model.key.BookKey;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "EDICIONES")
 public class Edition {
-    @Id
-    @Column(name = "ID_LIBRO")
-    private long bookId;
+    @EmbeddedId
+    private BookKey bookKey;
     @Column(name = "ANIO_PUBLICACION")
     private int year;
     @Column(name = "NUMERO")
@@ -15,18 +15,21 @@ public class Edition {
     @Column(name = "DESCRIPCION")
     private String description;
     @OneToOne
-    @JoinColumn(name = "ID_LIBRO")
+    @JoinColumns({
+            @JoinColumn(name = "ID_LIBRO"),
+            @JoinColumn(name = "ISBN")
+    })
     private Book book;
 
     public Edition() {
     }
 
-    public long getBookId() {
-        return bookId;
+    public BookKey getBookKey() {
+        return bookKey;
     }
 
-    public void setBookId(long bookId) {
-        this.bookId = bookId;
+    public void setBookKey(BookKey bookKey) {
+        this.bookKey = bookKey;
     }
 
     public int getYear() {
@@ -64,7 +67,6 @@ public class Edition {
     @Override
     public String toString() {
         return "Edition{" +
-                "bookId=" + bookId +
                 ", year=" + year +
                 ", number=" + number +
                 ", description='" + description + '\'' +

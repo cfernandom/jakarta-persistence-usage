@@ -7,18 +7,25 @@ import jakarta.persistence.*;
 public class BillDetail {
     @Id
     @Column(name = "ID_DETALLE")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "billdetail")
+    @SequenceGenerator(name = "billdetail", sequenceName = "DETALLES_COMPRA_SEQ", allocationSize = 1)
     private long id;
     @Column(name = "ID_COMPRA", updatable = false, insertable = false)
     private long BillId;
     @Column(name = "ID_LIBRO", updatable = false, insertable = false)
     private long BookId;
+    @Column(name = "ISBN", updatable = false, insertable = false)
+    private String isbn;
     @Column(name = "CANTIDAD")
     private int quantity;
     @ManyToOne
     @JoinColumn(name = "ID_COMPRA")
     private Bill bill;
     @ManyToOne
-    @JoinColumn(name = "ID_LIBRO")
+    @JoinColumns({
+            @JoinColumn(name = "ID_LIBRO"),
+            @JoinColumn(name = "ISBN")
+    })
     private Book book;
 
     public BillDetail() {
