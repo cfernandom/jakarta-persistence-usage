@@ -30,7 +30,7 @@ public class Book {
             name = "AUTOR_LIBRO",
             joinColumns = {
                     @JoinColumn(name = "ID_LIBRO"),
-                            @JoinColumn(name = "ISBN")},
+                    @JoinColumn(name = "ISBN")},
             inverseJoinColumns = @JoinColumn(name = "ID_AUTOR")
     )
     private List<Person> authors;

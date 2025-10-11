@@ -10,8 +10,8 @@ import java.util.List;
 public class Bill {
     @Id
     @Column(name = "ID_COMPRA")
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "bill")
-    @SequenceGenerator(name = "bill", sequenceName = "COMPRAS_SEQ", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "bill_seq")
+    @SequenceGenerator(name = "bill_seq", sequenceName = "COMPRAS_SEQ", allocationSize = 1)
     private long id;
     @Column(name = "ID_PERSONA", insertable = false, updatable = false)
     private long personId;
@@ -20,7 +20,7 @@ public class Bill {
     @ManyToOne
     @JoinColumn(name = "ID_PERSONA")
     private Person person;
-    @OneToMany(mappedBy = "bill")
+    @OneToMany(mappedBy = "bill", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private List<BillDetail> billDetails;
 
     public Bill() {

@@ -5,13 +5,54 @@ import com.uptc.frw.model.*;
 import com.uptc.frw.model.key.BookKey;
 import jakarta.persistence.EntityManager;
 
+import java.util.ArrayList;
 import java.util.Date;
 
 public class Executor {
     public static void main(String[] args) {
         EntityManager em = PersistenceUtil.getEntityManager();
 
-        createNationalityPerson();
+        createBill();
+    }
+
+    public static void deleteBill() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Bill bill = em.find(Bill.class, 2001);
+        em.getTransaction().begin();
+        em.remove(bill);
+        em.getTransaction().commit();
+    }
+
+    public static void createBill() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Person person1 = em.getReference(Person.class, 6001);
+
+        BookKey bookKey = new BookKey(5001, "AAA");
+        // Book book = em.find(Book.class, bookKey);
+        Book book = em.getReference(Book.class, bookKey);
+
+        Bill bill = new Bill();
+        bill.setDate(new Date());
+        bill.setPerson(person1);
+
+        bill.setBillDetails(new ArrayList<>());
+
+        for (int i = 0; i < 100; i++) {
+            BillDetail billDetail = new BillDetail();
+            billDetail.setBook(book);
+            billDetail.setQuantity(i+1);
+            billDetail.setBill(bill);
+            bill.getBillDetails().add(billDetail);
+        }
+
+        em.getTransaction().begin();
+        em.persist(bill);
+        em.getTransaction().commit();
+
+        System.out.println(person1); // Lazy load
+        System.out.println(book); // lazy load
     }
 
     public static void createPerson() {
