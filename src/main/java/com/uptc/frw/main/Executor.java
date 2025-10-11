@@ -11,10 +11,7 @@ public class Executor {
     public static void main(String[] args) {
         EntityManager em = PersistenceUtil.getEntityManager();
 
-        BookKey bookKey = new BookKey(5001, "AAA");
-
-        Book book = em.find(Book.class, bookKey);
-        System.out.println(book);
+        createNationalityPerson();
     }
 
     public static void createPerson() {
@@ -59,8 +56,8 @@ public class Executor {
         nationality.setName("Brasil");
 
         Person person = new Person();
-        person.setName("Carlos");
-        person.setLastName("villarraga");
+        person.setName("JUAN");
+        person.setLastName("ALBORADO");
 
         NationalityPerson nationalityPerson = new NationalityPerson();
         nationalityPerson.setNationality(nationality);
@@ -68,9 +65,16 @@ public class Executor {
         nationalityPerson.setYear(2025);
 
         em.getTransaction().begin();
-        em.persist(person);
-        em.persist(nationality);
         em.persist(nationalityPerson);
         em.getTransaction().commit();
+    }
+
+    public static void getBook() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        BookKey bookKey = new BookKey(5001, "AAA");
+
+        Book book = em.find(Book.class, bookKey);
+        System.out.println(book);
     }
 }

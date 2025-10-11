@@ -8,11 +8,11 @@ import jakarta.persistence.*;
 @IdClass(NationalityPersonKey.class)
 public class NationalityPerson {
     @Id
-    @ManyToOne
+    @ManyToOne(cascade = {CascadeType.PERSIST})
     @JoinColumn(name = "ID_NACIONALIDAD")
     private Nationality nationality;
     @Id
-    @ManyToOne
+    @ManyToOne(cascade = {CascadeType.PERSIST})
     @JoinColumn(name = "ID_PERSONA")
     private Person person;
     @Column(name = "ID_PERSONA", updatable = false, insertable = false)
