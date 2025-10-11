@@ -10,6 +10,8 @@ import java.util.List;
 public class Bill {
     @Id
     @Column(name = "ID_COMPRA")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "bill")
+    @SequenceGenerator(name = "bill", sequenceName = "COMPRAS_SEQ", allocationSize = 1)
     private long id;
     @Column(name = "ID_PERSONA", insertable = false, updatable = false)
     private long personId;

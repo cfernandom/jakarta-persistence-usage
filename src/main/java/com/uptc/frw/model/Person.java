@@ -20,6 +20,8 @@ public class Person {
     private List<Bill> bills;
     @ManyToMany(mappedBy = "authors")
     private List<Book> books;
+    @OneToMany (mappedBy = "person")
+    private List<NationalityPerson> nationalityPersonList;
 
     public Person() {
     }
@@ -62,6 +64,14 @@ public class Person {
 
     public void setBooks(List<Book> books) {
         this.books = books;
+    }
+
+    public List<NationalityPerson> getNationalityPersonList() {
+        return nationalityPersonList;
+    }
+
+    public void setNationalityPersonList(List<NationalityPerson> nationalityPersonList) {
+        this.nationalityPersonList = nationalityPersonList;
     }
 
     @Override

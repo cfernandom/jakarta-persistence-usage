@@ -10,13 +10,22 @@ public class Executor {
     public static void main(String[] args) {
         EntityManager em = PersistenceUtil.getEntityManager();
 
-        Book book = new Book();
-        book.setIsbn("AAA");
-        book.setTitle("Libro de prueba 1");
-        book.setPrice(9.99);
+        Nationality nationality = new Nationality();
+        nationality.setName("Brasil");
+
+        Person person = new Person();
+        person.setName("Carlos");
+        person.setLastName("villarraga");
+
+        NationalityPerson nationalityPerson = new NationalityPerson();
+        nationalityPerson.setNationality(nationality);
+        nationalityPerson.setPerson(person);
+        nationalityPerson.setYear(2025);
 
         em.getTransaction().begin();
-        em.persist(book);
+        em.persist(person);
+        em.persist(nationality);
+        em.persist(nationalityPerson);
         em.getTransaction().commit();
     }
 
@@ -42,4 +51,16 @@ public class Executor {
         em.getTransaction().commit();
     }
 
+    public static  void createBook() {
+        EntityManager em = PersistenceUtil.getEntityManager();
+
+        Book book = new Book();
+        book.setIsbn("AAA");
+        book.setTitle("Libro de prueba 1");
+        book.setPrice(9.99);
+
+        em.getTransaction().begin();
+        em.persist(book);
+        em.getTransaction().commit();
+    }
 }

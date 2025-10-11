@@ -9,9 +9,8 @@
         <class>com.uptc.frw.model.Edition</class>
         <class>com.uptc.frw.model.Bill</class>
         <class>com.uptc.frw.model.BillDetail</class>
-        <class>com.uptc.frw.model.Profesor</class>
-        <class>com.uptc.frw.model.Materia</class>
         <class>com.uptc.frw.model.Nationality</class>
+        <class>com.uptc.frw.model.NationalityPerson</class>
         <properties>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:oracle:thin:@localhost:1521:XE"/>
             <property name="jakarta.persistence.jdbc.user" value="FERIA_LIBRO_COMP"/>
