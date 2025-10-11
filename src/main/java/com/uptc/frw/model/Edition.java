@@ -15,6 +15,7 @@ public class Edition {
     @Column(name = "DESCRIPCION")
     private String description;
     @OneToOne
+    @MapsId
     @JoinColumns({
             @JoinColumn(name = "ID_LIBRO"),
             @JoinColumn(name = "ISBN")
