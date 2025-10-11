@@ -17,10 +17,14 @@ public class Bill {
     private long personId;
     @Column(name = "FECHA")
     private Date date;
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY) // por defecto Eager
     @JoinColumn(name = "ID_PERSONA")
     private Person person;
-    @OneToMany(mappedBy = "bill", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
+    @OneToMany(
+            mappedBy = "bill",
+            cascade = {CascadeType.PERSIST, CascadeType.REMOVE},
+            fetch = FetchType.EAGER // por defecto Lazy, ojo que esto trae mas datos
+    )
     private List<BillDetail> billDetails;
 
     public Bill() {

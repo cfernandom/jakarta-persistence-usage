@@ -11,8 +11,16 @@ import java.util.Date;
 public class Executor {
     public static void main(String[] args) {
         EntityManager em = PersistenceUtil.getEntityManager();
+        //Person persona1 = em.find(Person.class, 6001);
+        //System.out.println(persona1);
+        //System.out.println(persona1.getBills());
 
-        createBill();
+        Bill bill1 = em.find(Bill.class, 2010);
+        System.out.println(bill1);
+        System.out.println(bill1.getPerson()); // Cargas Eager
+
+        Person persona1 = em.find(Person.class, 6001);
+        System.out.println(persona1); // Cargas Eager
     }
 
     public static void deleteBill() {
